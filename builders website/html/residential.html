@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
+<link rel="stylesheet" href="css/header.css">
+  <style>
+    body {
+      background: #fafafa;
+      margin: 0;
+      padding: 28px;
+    }
+    .hero-banner {
+      background: url('images/project\ hero.jpg') center/cover no-repeat;
+      height: 480px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .hero-banner h1 {
+      color: #fff;
+      font-size: 45px;
+      font-weight: 600;
+      text-align: center;
+      padding: 30px 60px;
+      border-radius: 12px;
+    }
+    .card-list {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+    .property-card {
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 2px 14px 0 rgba(49,60,71,0.1);
+      padding: 0;
+      overflow: hidden;
+      margin: 0 auto;
+      max-width: 98vw;
+    }
+    .card-images-row {
+      display: flex;
+      gap: 12px;
+      padding: 24px;
+      padding-bottom: 0;
+    }
+    .card-images-row img {
+      height: 320px;
+      width: 100%;
+      object-fit: cover;
+      border-radius: 17px;
+      display: block;
+      background: #ccc;
+      box-shadow: 4px 8px 12px rgba(49,60,71,0.1);
+    }
+    .main-img {
+      flex: 2;
+      min-width: 0;
+      aspect-ratio: 2/1.2;
+    }
+    .side-img {
+      flex: 1;
+      min-width: 0;
+      aspect-ratio: 1/1;
+    }
+    .card-info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 22px;
+      padding: 22px 24px 6px 24px;
+    }
+    .card-info-block {
+      flex: 1;
+    }
+    .property-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 11px;
+    }
+    .property-details {
+      display: flex;
+      align-items: center;
+      gap: 33px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+      font-size: 1.14rem;
+      color: #222;
+    }
+    .property-details i {
+      margin-right: 8px;
+      color: #333;
+      font-size: 1.08rem;
+    }
+    .property-size {
+      margin-bottom: 3px;
+      font-size: 1.11rem;
+      color: #393939;
+    }
+    .card-badge {
+      display: flex;
+      align-items: center;
+      margin-top: 12px;
+    }
+    .badge {
+      background: #f4f4f4;
+      padding: 11px 25px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #202c1c;
+      border-radius: 14px;
+      box-shadow: 0 1px 10px #eee;
+      border: none;
+      outline: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge.green {
+      background: #f4f7f4;
+      color: #223826;
+    }
+    .badge-dot {
+      width: 11px;
+      height: 11px;
+      background: #0A8153;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 9px;
+    }
+    @media (max-width: 900px) {
+      .card-images-row {
+        flex-direction: column;
+        gap: 10px;
+        padding: 11px;
+      }
+      .card-images-row img {
+        height: 170px;
+        border-radius: 12px;
+      }
+    }
+    @media (max-width: 600px) {
+      body {
+        padding: 7px;
+      }
+      .card-list {
+        gap: 20px;
+      }
+      .property-card {
+        border-radius: 11px;
+      }
+      .card-images-row {
+        flex-direction: column;
+        padding: 7px;
+        gap: 7px;
+      }
+      .card-images-row img {
+        height: 124px;
+      }
+      .card-info-row {
+        flex-direction: column;
+        gap: 11px;
+        padding: 7px 10px 6px 10px;
+      }
+      .property-title {
+        font-size: 1.07rem;
+      }
+      .badge {
+        font-size: 0.93rem;
+        padding: 7px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+  <nav class="navbar">
+    <div class="nav-logo">
+      <img src="images/logo.png" alt="Logo" />
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html" >Home</a></li>
+      <li><a href="projects.html" class="active">Projects</a></li>
+      <li><a href="career.html">Career</a></li>
+      <li><a href="about.html">About us</a></li>
+      <li><a href="contact.html">Contact us</a></li>
+      <li><a href="login.html" class="nav-login">Login /Signup</a></li>
+    </ul>
+    <div class="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+</header>
+      <section class="hero-banner">
+    <h1>Our Projects<br> Residential Properties</h1>
+  </section>
+  <div class="card-list">
+    <!-- Property Card #1 (Egmore)-->
+    <div class="property-card">
+      <div class="card-images-row">
+        <img class="main-img" src="images/res1.jpg" alt="project 1 main">
+        <img class="side-img" src="images/res2.jpg" alt="project 1 side">
+      </div>
+      <div class="card-info-row">
+        <div class="card-info-block">
+          <div class="property-title">Egmore</div>
+          <div class="property-details">
+            <span><i class="fa-solid fa-bed"></i>3 &amp; 4 bhk</span>
+            <span><i class="fa-solid fa-building"></i>Stilt +5 Floors</span>
+            <span><i class="fa-solid fa-tags"></i>99 L Onwards</span>
+          </div>
+          <div class="property-size">1697-2427 Sq.ft</div>
+        </div>
+        <div class="card-badge">
+          <span class="badge green">
+            <span class="badge-dot"></span>
+            New Launch
+          </span>
+        </div>
+      </div>
+    </div>
+    <!-- Property Card #2 (Thiruvanmiyur)-->
+    <div class="property-card">
+      <div class="card-images-row">
+        <img class="main-img" src="images/pro1.png" alt="project 2 main">
+        <img class="side-img" src="images/res3.jpg" alt="project 2 side">
+      </div>
+      <div class="card-info-row">
+        <div class="card-info-block">
+          <div class="property-title">Thiruvanmaiyur</div>
+          <div class="property-details">
+            <span><i class="fa-solid fa-bed"></i>3 &amp; 4 bhk</span>
+            <span><i class="fa-solid fa-building"></i>Stilt +5 Floors</span>
+            <span><i class="fa-solid fa-tags"></i>99 L Onwards</span>
+          </div>
+          <div class="property-size">2065-2527 Sq.ft</div>
+        </div>
+        <div class="card-badge">
+          <span class="badge green">
+            <span class="badge-dot"></span>
+            Launcing Shortly
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="property-card">
+      <div class="card-images-row">
+        <img class="main-img" src="images/res4.png" alt="project 1 main">
+        <img class="side-img" src="images/res5.png" alt="project 1 side">
+      </div>
+      <div class="card-info-row">
+        <div class="card-info-block">
+          <div class="property-title">Thiruvanmaiyur</div>
+          <div class="property-details">
+            <span><i class="fa-solid fa-bed"></i>2,3 &amp; 4 bhk</span>
+            <span><i class="fa-solid fa-building"></i>Stilt +13 Floors</span>
+            <span><i class="fa-solid fa-tags"></i>1C Onwards</span>
+          </div>
+          <div class="property-size">1265-2127 Sq.ft</div>
+        </div>
+        <div class="card-badge">
+          <span class="badge green">
+            <span class="badge-dot"></span>
+            Launcing Shortly
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="property-card">
+      <div class="card-images-row">
+        <img class="main-img" src="images/res6.png" alt="project 1 main">
+        <img class="side-img" src="images/res7.png" alt="project 1 side">
+      </div>
+      <div class="card-info-row">
+        <div class="card-info-block">
+          <div class="property-title">Thiruvanmaiyur</div>
+          <div class="property-details">
+            <span><i class="fa-solid fa-bed"></i>3 &amp; 4 bhk</span>
+            <span><i class="fa-solid fa-building"></i>Stilt +13 Floors</span>
+            <span><i class="fa-solid fa-tags"></i>1c Onwards</span>
+          </div>
+          <div class="property-size">1265-2127 Sq.ft</div>
+        </div>
+        <div class="card-badge">
+          <span class="badge green">
+            <span class="badge-dot"></span>
+            Launcing Shortly
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="property-card">
+      <div class="card-images-row">
+        <img class="main-img" src="images/res8.png" alt="project 1 main">
+        <img class="side-img" src="images/res9.png" alt="project 1 side">
+      </div>
+      <div class="card-info-row">
+        <div class="card-info-block">
+          <div class="property-title">Mogappair</div>
+          <div class="property-details">
+            <span><i class="fa-solid fa-bed"></i>3 &amp; 4 bhk</span>
+            <span><i class="fa-solid fa-building"></i>Stilt +15 Floors</span>
+            <span><i class="fa-solid fa-tags"></i>1C Onwards</span>
+          </div>
+          <div class="property-size">995-1417 Sq.ft</div>
+        </div>
+        <div class="card-badge">
+          <span class="badge green">
+            <span class="badge-dot"></span>
+            New Launch
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="property-card">
+      <div class="card-images-row">
+        <img class="main-img" src="images/pro3.png" alt="project 1 main">
+        <img class="side-img" src="images/res10.jpg" alt="project 1 side">
+      </div>
+      <div class="card-info-row">
+        <div class="card-info-block">
+          <div class="property-title">Mogappair</div>
+          <div class="property-details">
+            <span><i class="fa-solid fa-bed"></i>3 bhk</span>
+            <span><i class="fa-solid fa-building"></i>Stilt +5 Floors</span>
+            <span><i class="fa-solid fa-tags"></i>1 C Onwards</span>
+          </div>
+          <div class="property-size">1365-1827 Sq.ft</div>
+        </div>
+        <div class="card-badge">
+          <span class="badge green">
+            <span class="badge-dot"></span>
+            Handover in 3 month
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <img src="images/logo.png" alt="Magizh Builders Logo" class="footer-logo">
+      <span class="footer-title">Magizh Builders</span>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Pricing</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Add Properties</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Licence Aggrement</a></li>
+          <li><a href="#">Terms of use</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-contact">
+        <h4>Get In Touch</h4>
+        <ul>
+          <li>
+            <span class="footer-icon">&#x1F4CD;</span>
+            39, Kodambakkam Road,<br> Ethirj Nagar,<br> West mambalam,<br> Chennai-600033, Tamilnadu,<br> India.
+          </li>
+          <li>
+            <span class="footer-icon">&#x260E;</span>
+            +91 123 456 789
+          </li>
+          <li>
+            <span class="footer-icon">&#x2709;</span>
+            <a href="mailto:info@magizhbuilders.com">Info@magizhbuilders.com</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

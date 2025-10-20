@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
+  <style>
+    .contact-hero {
+      background: url('images/contact.png') center/cover no-repeat;
+      position: relative;
+      min-height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 36px;
+    }
+    .contact-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(16,79,176,0.60);
+      z-index: 1;
+    }
+    .contact-hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: #fff;
+      width: 100%;
+    }
+    .contact-hero-content h1 {
+      font-size: 5.5rem;
+      font-weight: 800;
+      margin: 36px 0 12px 0;
+      line-height: 1.1;
+      letter-spacing: 1.8px;
+    }
+    .contact-hero-content h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin: 0 0 42px 0;
+    }
+    .contact-main-wrap {
+      display: flex;
+      gap: 40px;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2vw 36px 2vw;
+      align-items: start;
+    }
+    .contact-form-block {
+      flex: 1.6;
+      background: #fff;
+      border-radius: 24px;
+      box-shadow: 0 4px 20px rgb(0 0 0 / 0.06);
+      padding: 54px 44px 36px 44px;
+    }
+    .contact-form-block h2 {
+      font-size: 2.3rem;
+      font-weight: 800;
+      margin-top: 0;
+      margin-bottom: 39px;
+    }
+    .form-label {
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      margin-bottom: 32px;
+      font-size: 1.1rem;
+      padding: 18px 14px;
+      border: 1.5px solid #d3d3d3;
+      border-radius: 11px;
+      outline: none;
+      font-family: inherit;
+      resize: none;
+      box-sizing: border-box;
+      background: #fff;
+      transition: border .19s;
+    }
+    .contact-form textarea { min-height: 120px; }
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: #174dc5;
+    }
+    .contact-form button {
+      font-size: 1.35rem;
+      background: #173cb8;
+      color: #fff;
+      border: none;
+      border-radius: 11px;
+      padding: 14px 54px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 16px;
+      margin-bottom: 14px;
+      transition: background .17s;
+      box-shadow: 0 3px 10px rgba(16,79,176,0.065);
+    }
+    .contact-form button:hover {
+      background: #1a51e5;
+    }
+    .contact-info-side {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 38px;
+      min-width: 340px;
+    }
+    .info-card, .social-card {
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 4px 18px rgb(0 0 0 / 0.09);
+      padding: 38px 34px 32px 34px;
+      margin-bottom: 0;
+    }
+    .info-card h2 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      margin: 0 0 30px 0;
+    }
+    .info-group {
+      margin-bottom: 34px;
+    }
+    .info-icon {
+      font-size: 1.2rem;
+      margin-right: 14px;
+      color: #19399e;
+    }
+    .info-title {
+      font-size: 1.38rem;
+      font-weight: 700;
+      display: inline;
+    }
+    .info-content {
+      display: block;
+      font-size: 1.17rem;
+      margin-left: 2.4rem;
+      margin-top: 3px;
+      margin-bottom: 0;
+      color: #181818;
+    }
+    .info-hours {
+      margin-left: 2.4rem;
+      margin-top: 3px;
+      color: #181818;
+      font-size: 1.1rem;
+      letter-spacing: .3px;
+    }
+    .social-card {
+      margin-top: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .social-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .social-icons {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      margin-top: 5px;
+    }
+    .social-icons a {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      width: 40px; height: 40px;
+      border-radius: 8px;
+      background: #f6f8ff;
+      transition: background 0.17s;
+      font-size: 1.7rem;
+      text-decoration: none;
+    }
+    .social-icons a:hover {
+      background: #174dc5;
+      color: black;
+    }
+
+    /* Popup overlay styling */
+    .popup-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(32, 46, 79, 0.3);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 99999;
+    }
+    .popup-message {
+      background: #fff;
+      padding: 42px 36px 38px 36px;
+      border-radius: 20px;
+      box-shadow: 0 3px 24px rgba(12,38,120,0.14);
+      text-align: center;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #192256;
+      max-width: 380px;
+    }
+    .popup-message button {
+      margin-top: 25px;
+      font-size: 1.2rem;
+      background: #173cb8;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 24px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background .17s;
+    }
+    .popup-message button:hover {
+      background: #165de2;
+    }
+  </style>
+</head>
+<body>
+  <header>
+  <nav class="navbar">
+    <div class="nav-logo">
+      <img src="images/logo.png" alt="Logo" />
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="career.html">Career</a></li>
+      <li><a href="about.html">About us</a></li>
+      <li><a href="contact.html"  class="active">Contact us</a></li>
+      <li><a href="login.html" class="nav-login">Login /Signup</a></li>
+    </ul>
+    <div class="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+</header>
+  <!-- Hero Banner -->
+  <div class="contact-hero">
+    <div class="contact-hero-content">
+      <h1>Connecting Dreams</h1>
+      <h2>Contact us Today!</h2>
+    </div>
+  </div>
+
+  <!-- Popup Overlay -->
+  <div class="popup-overlay" id="popupOverlay">
+    <div class="popup-message">
+      Message sent!<br>Your request has been submitted successfully.
+      <br><button onclick="closePopup()">Close</button>
+    </div>
+  </div>
+
+  <div class="contact-main-wrap">
+    <div class="contact-form-block">
+      <h2>Your Perfect Dreams Start with a Conversation!</h2>
+      <form class="contact-form" id="contactForm">
+        <label class="form-label" for="name">Full Name*</label>
+        <input type="text" id="name" name="name" required placeholder="Enter your full name">
+        <label class="form-label" for="phone">Phone Number*</label>
+        <input type="tel" id="phone" name="phone" required placeholder="Enter your phone number">
+        <label class="form-label" for="email">Email Address*</label>
+        <input type="email" id="email" name="email" required placeholder="Enter your email address">
+        <label class="form-label" for="message">Enter Your message</label>
+        <textarea id="message" name="message" placeholder="Type your message"></textarea>
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+    <!-- Right: Info -->
+    <div class="contact-info-side">
+      <div class="info-card">
+        <h2>Contact Information</h2>
+        <div class="info-group">
+          <i class="fa fa-location-dot info-icon"></i>
+          <span class="info-title">Address</span>
+          <span class="info-content">
+            Magizh Builders, Ground Floor No.5 Bishop Wallers Avenue Mylapore,<br>
+            Chennai-600004, Tamilnadu
+          </span>
+        </div>
+        <div class="info-group">
+          <i class="fa fa-phone info-icon"></i>
+          <span class="info-title">Phone</span>
+          <span class="info-content">+91 123 456 789</span>
+        </div>
+        <div class="info-group">
+          <i class="fa fa-envelope info-icon"></i>
+          <span class="info-title">Email</span>
+          <span class="info-content">magizhbuilders@gmail.com</span>
+        </div>
+        <div class="info-group">
+          <i class="fa fa-clock info-icon"></i>
+          <span class="info-title">Business Hours</span>
+          <span class="info-hours">Mon-Sat<br>10.00 AM-7.00 PM</span>
+        </div>
+      </div>
+      <div class="social-card">
+        <div class="social-title">
+          <i class="fa fa-user-group"></i> Connect with us
+        </div>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <img src="images/logo.png" alt="Magizh Builders Logo" class="footer-logo">
+      <span class="footer-title">Magizh Builders</span>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Pricing</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Add Properties</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Licence Aggrement</a></li>
+          <li><a href="#">Terms of use</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-contact">
+        <h4>Get In Touch</h4>
+        <ul>
+          <li>
+            <span class="footer-icon">&#x1F4CD;</span>
+            39, Kodambakkam Road,<br> Ethirj Nagar,<br> West mambalam,<br> Chennai-600033, Tamilnadu,<br> India.
+          </li>
+          <li>
+            <span class="footer-icon">&#x260E;</span>
+            +91 123 456 789
+          </li>
+          <li>
+            <span class="footer-icon">&#x2709;</span>
+            <a href="mailto:info@magizhbuilders.com">Info@magizhbuilders.com</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+  <script>
+    // Handle form submission and show overlay
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      document.getElementById('popupOverlay').style.display = 'flex';
+    });
+
+    function closePopup() {
+      document.getElementById('popupOverlay').style.display = 'none';
+      document.getElementById('contactForm').reset();
+    }
+  </script>
+  <script src="js/script.js"></script>
+</body>
+</html>
